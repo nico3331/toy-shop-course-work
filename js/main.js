@@ -1,7 +1,7 @@
 const products = [
     {
         id: 1,
-        image: "img/lego_pojazd.png",
+        image: "img/products/lego_pojazd.png",
         title: "Пасажирський потяг LEGO® City 60337",
         rating: 4,
         reviews: 200,
@@ -10,7 +10,7 @@ const products = [
     },
     {
         id: 2,
-        image: "img/lego_pojazd.png",
+        image: "img/products/lego_pojazd.png",
         title: "Пасажирський потяг LEGO® City 60337",
         rating: 4.4,
         reviews: 325,
@@ -19,7 +19,7 @@ const products = [
     },
     {
         id: 3,
-        image: "img/lego_pojazd.png",
+        image: "img/products/lego_pojazd.png",
         title: "Пасажирський потяг LEGO® City 60337",
         rating: 4.5,
         reviews: 1025,
@@ -28,7 +28,7 @@ const products = [
     },
     {
         id: 4,
-        image: "img/lego_pojazd.png",
+        image: "img/products/lego_pojazd.png",
         title: "Пасажирський потяг LEGO® City 60337",
         rating: 4.5,
         reviews: 1025,
@@ -41,7 +41,7 @@ function createProductCard(product) {
     return `
         <div class="product-card">
             <button class="btn-favorite">
-                <img src="img/heart.svg" alt="Favorite">
+                <img src="img/products/heart.svg" alt="Favorite">
             </button>
             <div class="product-image-wrap">
                 <img src="${product.image}" alt="${product.title}" class="product-image">
@@ -49,11 +49,11 @@ function createProductCard(product) {
             <h3 class="product-title">${product.title}</h3>
             <div class="product-rating">
                 <div class="stars">
-                    <img src="img/Star 6.svg" alt="Star">
-                    <img src="img/Star 6.svg" alt="Star">
-                    <img src="img/Star 6.svg" alt="Star">
-                    <img src="img/Star 6.svg" alt="Star">
-                    <img src="img/Star 6.svg" alt="Star">
+                    <img src="img/products/Star 6.svg" alt="Star">
+                    <img src="img/products/Star 6.svg" alt="Star">
+                    <img src="img/products/Star 6.svg" alt="Star">
+                    <img src="img/products/Star 6.svg" alt="Star">
+                    <img src="img/products/Star 6.svg" alt="Star">
                 </div>
                 <span class="reviews-count">${product.rating} / ${product.reviews} відгуків</span>
             </div>
@@ -63,7 +63,7 @@ function createProductCard(product) {
             <div class="product-price">${product.price.toLocaleString('ua-UA')} ₴</div>
             <div class="product-actions">
                 <button class="btn-buy" data-id="${product.id}">
-                    <img src="img/cart.svg" alt="Cart"> У кошик
+                    <img src="img/products/cart.svg" alt="Cart"> У кошик
                 </button>
                 <button class="btn-one-click">Детальніше</button>
             </div>
