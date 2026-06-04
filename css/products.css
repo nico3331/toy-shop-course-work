@@ -164,11 +164,41 @@
     display: inline-block;
 }
 
+.product-price-wrap {
+    margin-top: auto;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.product-old-price {
+    font-size: 14px;
+    color: #999;
+    text-decoration: line-through;
+    margin-bottom: 2px;
+}
+
 .product-price {
     font-size: 20px;
     font-weight: 800;
-    margin-bottom: 15px;
-    margin-top: auto;
+}
+
+.product-price.discount {
+    color: #e63946;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e63946;
+    color: white;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    z-index: 2;
 }
 
 .product-actions {

@@ -1,45 +1,60 @@
 const products = [
     {
         id: 1,
-        image: "img/products/lego_pojazd.png",
-        title: "Пасажирський потяг LEGO® City 60337",
-        rating: 4,
-        reviews: 200,
+        image: "img/products/75909_mercedes-amgone.jpg",
+        title: "Конструктор LEGO® Speed Champions Mercedes-AMG ONE",
+        rating: 4.8,
+        reviews: 142,
         inStock: true,
-        price: 500,
+        price: 1150,
+        oldPrice: 1450,
     },
     {
         id: 2,
-        image: "img/products/lego_pojazd.png",
-        title: "Пасажирський потяг LEGO® City 60337",
-        rating: 4.4,
-        reviews: 325,
+        image: "img/products/77244_amg_f1.jpg",
+        title: "Конструктор LEGO® Speed Champions Mercedes-AMG F1",
+        rating: 4.9,
+        reviews: 215,
         inStock: true,
-        price: 865.5,
+        price: 1299,
+        oldPrice: 1499,
     },
     {
         id: 3,
-        image: "img/products/lego_pojazd.png",
-        title: "Пасажирський потяг LEGO® City 60337",
-        rating: 4.5,
-        reviews: 1025,
+        image: "img/products/77254_ferrari.jpg",
+        title: "Конструктор LEGO® Speed Champions Ferrari",
+        rating: 5.0,
+        reviews: 350,
         inStock: true,
-        price: 1999,
+        price: 1450,
+        oldPrice: 2300,
     },
     {
         id: 4,
-        image: "img/products/lego_pojazd.png",
-        title: "Пасажирський потяг LEGO® City 60337",
-        rating: 4.5,
-        reviews: 1025,
+        image: "img/products/lego43016cristianoronaldo.webp",
+        title: "Ексклюзивна фігурка LEGO® Кріштіану Роналду",
+        rating: 4.7,
+        reviews: 89,
         inStock: false,
-        price: 1200,
+        price: 850,
+        oldPrice: 1564,
+    },
+    {
+        id: 5,
+        image: "img/products/lego_cup_000002.jpg",
+        title: "LEGO® Кубок Чемпіонів (Trophy)",
+        rating: 4.6,
+        reviews: 45,
+        inStock: true,
+        price: 499,
+        oldPrice: 650,
     }
 ];
 
 function createProductCard(product) {
     return `
         <div class="product-card">
+            ${product.oldPrice ? `<div class="discount-badge">-${Math.round((1 - product.price / product.oldPrice) * 100)}%</div>` : ''}
             <button class="btn-favorite">
                 <img src="img/products/heart.svg" alt="Favorite">
             </button>
@@ -60,7 +75,10 @@ function createProductCard(product) {
             <div class="product-status ${product.inStock ? 'in-stock' : 'out-of-stock'}">
                 <span class="status-icon"></span> ${product.inStock ? 'В наявності' : 'Немає в наявності'}
             </div>
-            <div class="product-price">${product.price.toLocaleString('ua-UA')} ₴</div>
+            <div class="product-price-wrap">
+                ${product.oldPrice ? `<div class="product-old-price">${product.oldPrice.toLocaleString('ua-UA')} ₴</div>` : ''}
+                <div class="product-price ${product.oldPrice ? 'discount' : ''}">${product.price.toLocaleString('ua-UA')} ₴</div>
+            </div>
             <div class="product-actions">
                 <button class="btn-buy" data-id="${product.id}">
                     <img src="img/products/cart.svg" alt="Cart"> У кошик
@@ -171,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', (e) => {
             const productId = parseInt(e.currentTarget.getAttribute('data-id'));
             const product = products.find(p => p.id === productId);
-            
+
             if (product) {
                 cart.push(product); // Додаємо товар у масив
                 updateCartUI(); // Оновлюємо кошик
@@ -223,13 +241,13 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (index >= slides.length) {
                 index = 0;
             }
-            
+
             track.style.transform = `translateX(-${index * 100}%)`;
-            
+
             // Оновлюємо крапки
             dots.forEach(dot => dot.classList.remove('active'));
             dots[index].classList.add('active');
-            
+
             currentSlideIndex = index;
         }
 
@@ -263,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Логіка бургер-меню для мобільних пристроїв
     const btnBurger = document.getElementById('btnBurger');
     const topNav = document.querySelector('.top-nav');
-    
+
     if (btnBurger && topNav) {
         btnBurger.addEventListener('click', () => {
             btnBurger.classList.toggle('active');
