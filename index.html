@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Світ Іграшок</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Підключення стилів -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/banners.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/brands.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+    <!-- Шапка сайту -->
+    <header class="header">
+        <button class="btn-burger" id="btnBurger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="logo">
+            <a href="#">
+                <img src="img/svit_igrashok_nosmltxt.png" alt="Світ Іграшок">
+            </a>
+        </div>
+
+        <div class="search-bar">
+            <form action="#">
+                <input type="text" placeholder="Що шукаєте?">
+                <button type="submit">
+                    <img src="img/search.svg" alt="Search" class="search-icon" onerror="this.style.display='none'">
+                    Пошук
+                </button>
+            </form>
+        </div>
+
+        <nav class="top-nav">
+            <ul>
+                <li><a href="#">Про нас</a></li>
+                <li><a href="#">Оплата та доставка</a></li>
+                <li><a href="#">Магазини та контакти</a></li>
+            </ul>
+        </nav>
+
+        <div class="user-actions">
+            <button class="btn-login">
+                <img src="img/account.svg" alt="User" class="icon" onerror="this.style.display='none'">
+                Увійти
+            </button>
+            <button class="btn-cart">
+                <img src="img/basket.svg" alt="Cart" class="icon" onerror="this.style.display='none'">
+                Кошик
+                <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </button>
+        </div>
+    </header>
+    <main class="container">
+
+
+        <div class="main-content">
+            <!-- Бічне меню -->
+            <aside class="sidebar">
+                <ul class="category-menu">
+                    <li><a href="#"><img src="img/lego.svg" class="cat-icon">Конструктори<img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/doll 1.svg" class="cat-icon"> Ляльки <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/teddy 1.svg" class="cat-icon"> М'які іграшки <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/robot 1.svg" class="cat-icon"> Машинки, роботи та техніка <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/paint-board-and-brush 1.svg" class="cat-icon"> Творчість <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/Funko_Pup 1.svg" class="cat-icon"> Ігрові фігурки <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/gun 1.svg" class="cat-icon"> Іграшкова зброя <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/school-book-bag 1.svg" class="cat-icon"> Шкільні товари <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/dice 1.svg" class="cat-icon"> Настільні ігри <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/party 1.svg" class="cat-icon"> Музичні інструменти <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/baby-stroller 1.svg" class="cat-icon"> Автокрісла та візочки <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/gamepad 1.svg" class="cat-icon"> Гаджети для геймінгу <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/open-book 1.svg" class="cat-icon"> Книги <img
+                                src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a></li>
+                    <li><a href="#"><img src="img/Gift--Streamline-Heroicons-Outline 1.svg" class="cat-icon">
+                            Подарункові сертифікати <img src="img/weui_arrow-outlined.svg" class="arrow" alt=""></a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Банери -->
+            <section class="banners">
+                <div class="banner top-banner carousel-container">
+                    <div class="carousel-track" id="mainCarousel">
+                        <!-- Слайд 1 -->
+                        <div class="carousel-slide">
+                            <a href="#"><img src="img/banner.png" alt="Збудуй авто своєї мрії"></a>
+                        </div>
+                        <!-- Слайд 2 -->
+                        <div class="carousel-slide">
+                            <a href="#"><img src="img/lego_banner_2.png" alt="Новинки LEGO"></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопки керування -->
+                    <button class="carousel-btn prev-btn" id="carouselPrev"><img src="img/arrow_banner.svg" alt="Prev"></button>
+                    <button class="carousel-btn next-btn" id="carouselNext"><img src="img/arrow_banner.svg" alt="Next"></button>
+                    
+                    <!-- Крапки-індикатори -->
+                    <div class="carousel-dots" id="carouselDots">
+                        <div class="dot active" data-slide="0"></div>
+                        <div class="dot" data-slide="1"></div>
+                    </div>
+                </div>
+                <div class="banner bottom-banner">
+                    <a href="#"><img src="img/banner_promotion.svg" alt="Гарячі знижки тижня -20%"></a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Секція "Гарячі знижки!" -->
+        <section class="product-section">
+            <h2 class="section-title hot-discounts-title">
+                <img src="img/fire.svg" alt="Fire" class="title-icon" onerror="this.style.display='none'">
+                Гарячі знижки!
+                <img src="img/Group.svg" alt="Arrow" class="title-decoration" onerror="this.style.display='none'">
+            </h2>
+            <div class="product-grid" id="hot-discounts">
+                <!-- Картки товарів будуть згенеровані через JS або скопійовані HTML -->
+            </div>
+        </section>
+
+        <!-- Секція "Нові товари!" -->
+        <section class="product-section">
+            <h2 class="section-title new-products-title">
+                <img src="img/new_.svg" alt="Arrow Down" class="title-icon" onerror="this.style.display='none'">
+                Нові товари!
+            </h2>
+            <div class="product-grid" id="new-products">
+                <!-- Картки товарів будуть згенеровані через JS або скопійовані HTML -->
+            </div>
+        </section>
+
+        <!-- Секція "Наші ТОП бренди" -->
+        <section class="brands-section">
+            <h2 class="section-title brands-title">Наші ТОП бренди</h2>
+            <div class="brands-container">
+                <div class="brand-item"><img src="img/brands/LEGO.jpg" alt="LEGO"></div>
+                <div class="brand-item"><img src="img/brands/hotwheels.jpg" alt="Hot Wheels"></div>
+                <div class="brand-item"><img src="img/brands/monsterhigh.png" alt="Monster High"></div>
+                <div class="brand-item"><img src="img/brands/Funko.png" alt="Funko"></div>
+                <div class="brand-item"><img src="img/brands/intex.png" alt="Intex"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Колонка 1: Про магазин -->
+                <div class="footer-column">
+                    <a href="#" class="footer-logo">
+                        <img src="img/svit_igrashok_nosmltxt.png" alt="Світ Іграшок"
+                            onerror="this.src=''; this.alt='Світ Іграшок'">
+                    </a>
+                    <p>Найкращий інтернет-магазин іграшок для дітей будь-якого віку. Ми даруємо радість та посмішки!</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><img src="img/medias/facebook.svg" alt="Facebook"></a>
+                        <a href="#" class="social-icon"><img src="img/medias/instagram.svg" alt="Instagram"></a>
+                        <a href="#" class="social-icon"><img src="img/medias/telegram.svg" alt="Telegram"></a>
+                    </div>
+                </div>
+
+                <!-- Колонка 2: Клієнтам -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Клієнтам</h3>
+                    <div class="footer-links">
+                        <a href="#">Про компанію</a>
+                        <a href="#">Оплата та доставка</a>
+                        <a href="#">Обмін та повернення</a>
+                        <a href="#">Політика конфіденційності</a>
+                    </div>
+                </div>
+
+                <!-- Колонка 3: Каталог -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Каталог</h3>
+                    <div class="footer-links">
+                        <a href="#">LEGO</a>
+                        <a href="#">Ляльки</a>
+                        <a href="#">Настільні ігри</a>
+                        <a href="#">Творчість</a>
+                    </div>
+                </div>
+
+                <!-- Колонка 4: Контакти -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Контакти</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <img src="img/footer/gps.svg" alt=""> Київ, вул. Іграшкова, 1
+                        </div>
+                        <div class="contact-item">
+                            <img src="img/footer/telephone.svg" alt=""> +38 (099) 123-45-67
+                        </div>
+                        <div class="contact-item">
+                            <img src="img/footer/clock.svg" alt=""> Пн-Нд: 09:00 - 20:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 Світ Іграшок. Всі права захищені.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальне вікно входу -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <h2 class="modal-title">Вхід в особистий кабінет</h2>
+            <form class="modal-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Електронна пошта</label>
+                    <input type="email" id="email" placeholder="Введіть ваш email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" placeholder="Введіть ваш пароль" required>
+                </div>
+                <button type="submit" class="btn-submit">Увійти</button>
+                <p class="modal-footer-text">Немає акаунту? <a href="#">Зареєструватися</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальне вікно кошика (бокова панель) -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2 class="cart-title">Ваш кошик</h2>
+                <button class="cart-close" id="closeCartBtn">&times;</button>
+            </div>
+            
+            <div class="cart-body" id="cartItemsContainer">
+                <div class="cart-empty-message">Кошик порожній</div>
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-total-wrap">
+                    <span class="cart-total-label">Разом:</span>
+                    <span class="cart-total-price" id="cartTotalPrice">0 ₴</span>
+                </div>
+                <button class="btn-checkout">Оформити замовлення</button>
+                <button class="btn-continue" id="continueShoppingBtn">Продовжити покупки</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
