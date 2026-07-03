@@ -89,7 +89,6 @@ function createProductCard(product) {
     `;
 }
 
-const buttonz = document.querySelector('.btn-buy');
 
 
 document.addEventListener('DOMContentLoaded', () => {
