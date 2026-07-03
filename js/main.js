@@ -89,6 +89,9 @@ function createProductCard(product) {
     `;
 }
 
+const buttonz = document.querySelector('.btn-buy');
+
+
 document.addEventListener('DOMContentLoaded', () => {
     const hotDiscountsContainer = document.getElementById('hot-discounts');
     const newProductsContainer = document.getElementById('new-products');
