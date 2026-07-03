@@ -252,16 +252,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
             currentSlideIndex = index;
         }
+        let autoplayInterval = setInterval(() => {
+            moveToSlide(currentSlideIndex + 1);
+        }, 5000);
 
         if (nextButton) {
             nextButton.addEventListener('click', () => {
                 moveToSlide(currentSlideIndex + 1);
+                clearInterval(autoplayInterval);
+                autoplayInterval = setInterval(() => {
+                    moveToSlide(currentSlideIndex + 1);
+                }, 5000);
             });
         }
 
         if (prevButton) {
             prevButton.addEventListener('click', () => {
                 moveToSlide(currentSlideIndex - 1);
+                clearInterval(autoplayInterval);
+                autoplayInterval = setInterval(() => {
+                    moveToSlide(currentSlideIndex + 1);
+                }, 5000);
             });
         }
 
@@ -274,10 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Автоматичне перелистування кожні 5 секунд
-        setInterval(() => {
-            moveToSlide(currentSlideIndex + 1);
-        }, 5000);
+
     }
 
     // Логіка бургер-меню для мобільних пристроїв
